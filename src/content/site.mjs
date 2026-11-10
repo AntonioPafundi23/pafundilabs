@@ -60,13 +60,12 @@ export const reviews = [
 export const founderOffers = [
   {
     id: 'product-strategy',
-    aliases: ['launch-blueprint'],
     number: '01',
     title: 'Product Strategy & Launch Blueprint',
     // Must match the Cal.com select option value exactly.
     calService: 'Product Strategy & Launch Blueprint',
     question: 'Is this worth building, what should the first version do, and how should I approach it?',
-    description: 'For founders with an idea or early prototype who need to decide what to build, buy or leave out before commissioning development.',
+    description: 'For founders with an idea or early prototype who need to decide what to build, buy or leave out, and who should build it, before commissioning development.',
     deliverables: [
       'Product concept assessment and competitor landscape',
       'MVP feature scope and build-versus-buy decisions',
@@ -78,7 +77,6 @@ export const founderOffers = [
   },
   {
     id: 'scaling',
-    aliases: ['scaling-assessment'],
     number: '02',
     title: 'Product & Technology Scaling Assessment',
     calService: 'Product & Technology Scaling Assessment',
@@ -95,7 +93,6 @@ export const founderOffers = [
   },
   {
     id: 'investment-readiness',
-    aliases: [],
     number: '03',
     title: 'Investment Readiness Assessment',
     calService: 'Investment Readiness Assessment',
@@ -112,7 +109,6 @@ export const founderOffers = [
   },
   {
     id: 'custom',
-    aliases: ['strategic-advisory'],
     number: '04',
     title: 'Strategic Product & Technology Advisory',
     calService: 'Custom Product & Technology Advisory',

@@ -34,8 +34,7 @@
 .offer-section { padding-top: 40px; padding-bottom: 40px; scroll-margin-top: 32px; }
 .offer-section-label { margin-bottom: 18px; }
 .offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.offer-card { padding: 26px; position: relative; scroll-margin-top: 32px; }
-.offer-card .anchor-alias { position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: 32px; }
+.offer-card { padding: 26px; scroll-margin-top: 32px; }
 .offer-card > .index { display: block; margin-bottom: 16px; }
 .offer-card h3 { margin-bottom: 12px; font-size: clamp(26px, 2.3vw, 32px); }
 .offer-card .offer-question { font-family: var(--serif); font-size: 17px; color: var(--ink); margin-bottom: 10px; }

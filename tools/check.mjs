@@ -60,10 +60,15 @@ assert(!documents.get('/review/').includes('href="/contact/">Book an introductor
 for (const offer of founderOffers) {
   assert(documents.get('/review/').includes(`id="${offer.id}"`), `Missing service anchor #${offer.id}`);
   assert(documents.get('/review/').includes(bookingLink(offer.calService)), `Missing Cal.com prefill for ${offer.id}`);
-  for (const alias of offer.aliases || []) {
-    assert(documents.get('/review/').includes(`id="${alias}"`), `Missing legacy anchor #${alias}`);
-  }
 }
+assert(!documents.get('/review/').includes('launch-blueprint'), 'Legacy anchors should be removed');
+assert(!documents.get('/review/').includes('scaling-assessment'), 'Legacy anchors should be removed');
+assert(!documents.get('/review/').includes('strategic-advisory'), 'Legacy anchors should be removed');
 assert(documents.get('/review/').includes(bookingLink()), 'Generic Cal.com booking link missing');
+assert(documents.get('/review/').includes('Book a free 15-minute call'), 'Hero booking CTA missing');
 assert(documents.get('/review/').includes('href="#offers"'), 'Explore services jump link missing');
+assert(documents.get('/review/').includes('Built on experience in financial technology'), 'Credibility eyebrow should use Built on');
+assert(documents.get('/review/').includes('Work directly with Antonio.'), 'Founder heading should name Antonio');
+assert(documents.get('/review/').includes('Delivered within 10 business days'), 'Delivery wording should be firm');
+assert(documents.get('/review/').includes('and who should build it'), 'Product strategy audience line missing');
 process.stdout.write(`Checked ${pages.length} pages and ${linksChecked} local links/assets. Titles, anchors, navigation, pricing and sitemap passed.\n`);

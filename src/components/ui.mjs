@@ -52,10 +52,13 @@ export function portrait({ large = false } = {}) {
   return `<figure class="portrait${large ? ' portrait--large' : ''}"><img src="/assets/antonio-800.webp" srcset="/assets/antonio-480.webp 480w, /assets/antonio-800.webp 800w" sizes="(max-width: 760px) 90vw, 40vw" width="800" height="1000" loading="lazy" alt="Antonio Pafundi, founder of Pafundi Labs"><figcaption><span>Antonio Pafundi</span><span>Founder · Engineer · Adviser</span></figcaption></figure>`;
 }
 
-export function credibility(items = [
-  { title: 'Barclays Rates', detail: 'VP Engineering' },
-  { title: 'Man Group', detail: 'Trading technology experience' },
-  { title: 'London · Paris · New York', detail: 'Engineering modernisation' },
-]) {
-  return `<div class="credibility wrap"><p class="eyebrow">Founded on experience in financial technology</p><div>${items.map((item) => `<span>${escapeHtml(item.title)} <small>${escapeHtml(item.detail)}</small></span>`).join('')}</div></div>`;
+export function credibility(
+  items = [
+    { title: 'Barclays Rates', detail: 'VP Engineering' },
+    { title: 'Man Group', detail: 'Trading technology experience' },
+    { title: 'London · Paris · New York', detail: 'Engineering modernisation' },
+  ],
+  { eyebrow = 'Founded on experience in financial technology' } = {},
+) {
+  return `<div class="credibility wrap"><p class="eyebrow">${escapeHtml(eyebrow)}</p><div>${items.map((item) => `<span>${escapeHtml(item.title)} <small>${escapeHtml(item.detail)}</small></span>`).join('')}</div></div>`;
 }
