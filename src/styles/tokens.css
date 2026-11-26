@@ -10,5 +10,5 @@
   --serif: Georgia, 'Times New Roman', serif;
   --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --wrap: 1240px;
-  --section-space: clamp(64px, 7vw, 108px);
+  --section-space: clamp(44px, 5vw, 76px);
 }

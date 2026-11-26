@@ -1,6 +1,6 @@
 # Pafundi Labs
 
-A six-page, founder-led technology consultancy website. This folder is its own Git repository; the parent consulting workspace is separate.
+A seven-page, founder-led technology consultancy website. This folder is its own Git repository; the parent consulting workspace is separate.
 
 The site ships plain HTML and CSS, with no browser JavaScript, runtime framework, third-party fonts or package dependencies. A small Node.js build composes shared components and content into static pages.
 
@@ -21,7 +21,7 @@ src/
   content/site.mjs       Brand, contact details, pricing, services, review data
   components/layout.mjs Shared HTML head, navigation and footer
   components/ui.mjs     Shared buttons, cards, sections and portrait
-  pages/                Home, Services, Financial services, For founders (/review), About, Contact, 404
+  pages/                Home, Services, Reviews (/reviews), Financial services, For founders (/review), About, Contact, 404
   styles/               Tokens, base, components, pages, responsive rules
 tools/
   build.mjs             Generate static HTML, CSS and sitemap
@@ -45,7 +45,7 @@ npm run check
 
 Checks cover local links and anchors, asset existence, duplicate IDs, one primary heading per page, unique titles, canonical URLs, active navigation, stale pricing and sitemap entries. They complement browser checks for responsive layout, keyboard navigation and content quality.
 
-Mobile navigation keeps all destinations visible without a JavaScript menu. Contact has a visible email address, a mailto link and a LinkedIn alternative; there is no form backend. Old homepage anchors `#reviews`, `#about` and `#contact` still exist. The founder offers page lives at `/review/`; booking CTAs use `site.bookingUrl` (Cal.com) and prefill `Which-service-are-you-interested-in` from each offer’s `calService` value.
+Mobile navigation keeps all destinations visible without a JavaScript menu. Contact links to the free 15-minute introductory call, with email and LinkedIn alternatives. Old homepage anchors `#reviews`, `#about` and `#contact` still exist. The shared Reviews catalogue lives at `/reviews/`. The founder landing page retains the existing `/review/` links and offer anchors. Contact uses the general Cal.com event in `site.introductoryBookingUrl`. Founder booking CTAs use `site.founderBookingUrl` and prefill `Which-service-are-you-interested-in` from each offer’s `calService` value.
 
 ## Deploy
 

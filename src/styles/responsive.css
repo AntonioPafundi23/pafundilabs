@@ -5,19 +5,18 @@
   .steps--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .engagement-grid--three { grid-template-columns: 1fr; gap: 22px; }
   .founder-booking { gap: 48px; }
-  .hero { gap: 36px; padding-block: 58px; }
+  .hero { gap: 36px; padding-block: 46px; }
   .hero h1 { font-size: 58px; }
   .hero .lead { font-size: 20px; }
   .hero .actions { gap: 16px; }
   .approach-panel { padding: 28px; }
   .panel-statement { font-size: 28px; }
   .founder-section { gap: 48px; }
-  .service-detail, .split-section, .contact-page { gap: 48px; }
+  .service-detail, .contact-page { gap: 48px; }
   .review-card { padding: 28px; }
   .service-grid { gap: 24px; }
   .service-card h3 { font-size: 25px; }
   .contact-card { padding: 30px; }
-  .contact-email { font-size: 25px; }
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
@@ -26,7 +25,7 @@
   .brand-mark { width: 30px; height: 30px; font-size: 28px; }
   .site-header nav { width: 100%; justify-content: space-between; gap: 8px 18px; font-size: 12px; }
   .site-header nav a { padding-block: 10px; }
-  .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 42px 40px; }
+  .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 32px 40px; }
   .hero h1 { font-size: clamp(46px, 9.8vw, 70px); }
   .hero .eyebrow { letter-spacing: 1.3px; font-size: 8px; }
   .hero-detail { font-size: 14px; }
@@ -41,43 +40,27 @@
   .credibility > div { grid-template-columns: 1fr; gap: 16px; }
   .credibility > div > span { display: grid; grid-template-columns: 1fr 1.4fr; align-items: baseline; gap: 12px; padding: 0; border: 0; font-size: 13px; }
   .credibility small { font-size: 10px; margin: 0; }
-  .service-grid, .review-grid, .offer-grid, .steps, .steps--four { grid-template-columns: 1fr; gap: 30px; }
+  .service-grid, .offer-grid, .steps, .steps--four { grid-template-columns: 1fr; gap: 30px; }
   .engagement-grid, .engagement-grid--three { grid-template-columns: 1fr; gap: 22px; }
   .offer-card .offer-question { font-size: 17px; }
-  .page-intro--offer { padding-block: 22px 10px; }
-  .page-intro--offer .eyebrow { margin-bottom: 14px; }
-  .page-intro--offer h1 { margin-bottom: 12px; font-size: clamp(36px, 8.5vw, 48px); }
-  .page-intro--offer .lead { font-size: 16px; line-height: 1.5; }
   .credibility-compact .credibility { padding-block: 12px; }
   .credibility-compact .credibility > .eyebrow { margin-bottom: 8px; }
   .credibility-compact .credibility > div { gap: 8px; }
   .credibility-compact .credibility > div > span { font-size: 12px; gap: 8px; }
   .offer-section { padding-top: 28px; padding-bottom: 32px; }
-  .offer-section-label { margin-bottom: 12px; }
   .founder-booking { grid-template-columns: 1fr; gap: 34px; padding-block: 36px; }
   .engagement-card { padding: 26px; }
-  .service-card .index { margin-bottom: 18px; }
   .service-card h3 { font-size: 28px; }
   .service-card p { max-width: 560px; margin-bottom: 16px; }
-  .service-grid .service-card:last-child p { margin-bottom: 0; }
-  .service-grid .service-card:last-child .text-link { margin-top: 16px; }
-  .section-heading { margin-bottom: 30px; }
   .review-card { padding: 26px; }
-  .review-card h3 { font-size: 33px; }
   .review-card > p { font-size: 14px; }
-  .card-top { margin-bottom: 26px; }
-  .tag { font-size: 8px; }
   .section-footnote { text-align: left; }
-  .founder-section, .service-detail, .split-section, .contact-page { grid-template-columns: 1fr; gap: 34px; }
+  .founder-section, .service-detail, .contact-page { grid-template-columns: 1fr; gap: 34px; }
   .founder-section { align-items: start; }
-  .portrait { width: 100%; max-width: 500px; }
+  .portrait { width: 100%; max-width: 280px; }
   .portrait--large img { aspect-ratio: 5/4; object-position: center 32%; }
   .founder-section h2 { font-size: 36px; }
-  .contact-band { padding-block: 52px; }
   .contact-band-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
-  .page-intro { padding-block: 44px 48px; }
-  .page-intro h1 { font-size: clamp(43px, 8.8vw, 64px); }
-  .page-intro .lead { font-size: 19px; }
   .service-detail { gap: 0; padding-block: 32px 36px; }
   .service-detail h2 { font-size: 34px; }
   .service-detail .lead { font-size: 18px; }
@@ -86,11 +69,8 @@
   .about-profile { padding-top: 0; }
   .about-profile > div { padding-top: 0; }
   .steps { gap: 34px; }
-  .steps .index { margin-bottom: 18px; }
   .contact-page { gap: 38px; }
   .contact-card { padding: 28px; }
-  .contact-card h2 { font-size: 34px; }
-  .contact-email { font-size: clamp(20px, 5.5vw, 28px); }
   .site-footer { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
   .site-footer .copyright { margin: 0; }
 }

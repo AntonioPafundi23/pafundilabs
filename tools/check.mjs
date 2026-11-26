@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { build, publicRoot } from './build.mjs';
-import { site, founderOffers, bookingLink } from '../src/content/site.mjs';
+import { site, barclaysExperience, founderOffers, reviews, founderBookingLink } from '../src/content/site.mjs';
 
 const pages = await build();
 const documents = new Map();
@@ -41,34 +41,73 @@ for (const [path, html] of documents) {
     linksChecked++;
   }
 }
-assert(documents.get('/services/').includes(site.fee), 'Review price missing');
+const catalogue = documents.get('/reviews/');
+const landing = documents.get('/review/');
+assert(catalogue.includes(site.fee), 'Financial review price missing from the catalogue');
+assert(!documents.get('/services/').includes(site.fee), 'Bespoke services should use individual quotes');
+const contact = documents.get('/contact/');
+assert(contact.includes(`href="${site.introductoryBookingUrl}"`), 'Contact should link to the general introductory call');
+assert(!contact.includes(site.founderBookingUrl + '?'), 'Contact should exclude the founder booking form');
+assert(contact.includes(`href="${site.founderLinkedIn}">Antonio Pafundi on LinkedIn`), 'Identify the personal LinkedIn profile on Contact');
+for (const path of ['/', '/services/', '/reviews/', '/financial-services/', '/about/']) {
+  assert(documents.get(path).includes(`href="${site.introductoryBookingUrl}">Book an introductory call`), `Missing general booking CTA: ${path}`);
+}
+
+assert(![...documents.values()].some((html) => html.includes('10-minute')), 'Introductory calls should be 15 minutes');
+assert.deepEqual(site.navigation.map(({ href }) => href), ['/services/', '/reviews/', '/about/', '/contact/']);
+for (const review of reviews) {
+  assert(idsIn(documents.get('/services/')).includes(review.id), `Legacy financial review anchor missing: #${review.id}`);
+  assert(catalogue.includes(`id="${review.id}"`) && catalogue.includes(review.pdf), `Catalogue review missing: ${review.id}`);
+}
+for (const id of ['advisory', 'engineering', 'automation', 'example', 'reviews', 'approach']) {
+  assert(idsIn(documents.get('/services/')).includes(id), `Legacy service anchor missing: #${id}`);
+}
+assert(idsIn(documents.get('/services/')).includes('leadership'), 'Engineering leadership link target missing');
+for (const id of ['offers', 'book', 'process', 'contact']) {
+  assert(idsIn(landing).includes(id), `Legacy founder anchor missing: #${id}`);
+}
 assert(!documents.get('/').includes(site.fee), 'Homepage should distinguish engagement types, not advertise a universal fee');
 assert(!documents.get('/contact/').includes(site.fee), 'Contact should cover individually scoped engagements');
 const sitemap = await readFile(resolve(publicRoot, 'sitemap.xml'), 'utf8');
-assert.equal([...sitemap.matchAll(/<loc>/g)].length, 6, 'Sitemap should list the six public pages');
-assert(documents.get('/review/').includes('From US$1,500'), 'Founder offer pricing missing');
+assert.equal([...sitemap.matchAll(/<loc>/g)].length, 7, 'Sitemap should list the seven public pages');
+assert(catalogue.includes('From US$1,500'), 'Founder offer pricing missing from the catalogue');
 assert(documents.get('/review/').includes('Book a call with Antonio'), 'Founder booking CTA missing');
 assert(documents.get('/review/').includes('Book an introductory call'), 'Final booking CTA missing');
 assert(!documents.get('/review/').includes('What this is not'), 'Defensive exclusions should not appear on /review/');
 assert(!documents.get('/review/').includes('not a junior team'), 'Negative comparison copy should not appear on /review/');
 assert(documents.get('/review/').includes('Production Systems'), 'Founder credibility strip should emphasise production systems');
 assert(documents.get('/review/').includes('Confidential discussions. NDA available on request.'), 'Confidentiality note missing');
-assert(documents.get('/review/').includes(site.bookingUrl), 'Cal.com booking URL missing');
+assert(documents.get('/review/').includes(site.founderBookingUrl), 'Cal.com booking URL missing');
 assert(documents.get('/review/').includes(`${site.bookingServiceParam}=`), 'Cal.com service prefill missing');
 assert(!documents.get('/review/').includes('href="/contact/">Book a call with Antonio'), 'Booking CTAs must not point at contact');
 assert(!documents.get('/review/').includes('href="/contact/">Book an introductory call'), 'Final CTA must not point at contact');
 for (const offer of founderOffers) {
   assert(documents.get('/review/').includes(`id="${offer.id}"`), `Missing service anchor #${offer.id}`);
-  assert(documents.get('/review/').includes(bookingLink(offer.calService)), `Missing Cal.com prefill for ${offer.id}`);
+  assert(landing.includes(founderBookingLink(offer.calService)), `Missing Cal.com prefill for ${offer.id}`);
+  assert(landing.includes(`/reviews/#${offer.id}`), `Founder landing should link to ${offer.id} in the catalogue`);
+  assert(idsIn(catalogue).includes(offer.id), `Catalogue offer missing: ${offer.id}`);
+  assert(catalogue.includes(founderBookingLink(offer.calService)), `Missing catalogue Cal.com prefill for ${offer.id}`);
+  assert(catalogue.includes(offer.price) && catalogue.includes(offer.timing), `Missing pricing or timing for ${offer.id}`);
 }
+for (const html of [landing, catalogue]) {
+  assert(idsIn(html).includes('custom'), 'Legacy bespoke advisory anchor missing');
+  assert(html.includes('class="review-card offer-card offer-card--secondary" id="custom"'), 'Bespoke advisory card missing');
+  assert(html.includes('Quoted individually'), 'Bespoke advisory quote label missing');
+  assert(html.includes('Technical Readiness for Fundraising'), 'Fundraising review title missing');
+}
+for (const path of ['/', '/financial-services/', '/review/']) {
+  assert(documents.get(path).includes(barclaysExperience.title) && documents.get(path).includes(barclaysExperience.detail), `Barclays experience missing: ${path}`);
+}
+assert(![...documents.values()].some(html => html.includes('VP Engineering')), 'Inaccurate Barclays title');
+assert(documents.get('/services/').includes('Technical due diligence for transactions and investments'), 'Technical due diligence missing');
 assert(!documents.get('/review/').includes('launch-blueprint'), 'Legacy anchors should be removed');
 assert(!documents.get('/review/').includes('scaling-assessment'), 'Legacy anchors should be removed');
 assert(!documents.get('/review/').includes('strategic-advisory'), 'Legacy anchors should be removed');
-assert(documents.get('/review/').includes(bookingLink()), 'Generic Cal.com booking link missing');
+assert(documents.get('/review/').includes(founderBookingLink()), 'Founder introductory booking link missing');
 assert(documents.get('/review/').includes('Book a free 15-minute call'), 'Hero booking CTA missing');
 assert(documents.get('/review/').includes('href="#offers"'), 'Explore services jump link missing');
 assert(documents.get('/review/').includes('Built on experience in financial technology'), 'Credibility eyebrow should use Built on');
 assert(documents.get('/review/').includes('Work directly with Antonio.'), 'Founder heading should name Antonio');
 assert(documents.get('/review/').includes('Delivered within 10 business days'), 'Delivery wording should be firm');
-assert(documents.get('/review/').includes('and who should build it'), 'Product strategy audience line missing');
+assert(catalogue.includes('and who should build it'), 'Product strategy audience line missing');
 process.stdout.write(`Checked ${pages.length} pages and ${linksChecked} local links/assets. Titles, anchors, navigation, pricing and sitemap passed.\n`);

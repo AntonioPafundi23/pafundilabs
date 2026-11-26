@@ -2,41 +2,45 @@ export const site = {
   name: 'Pafundi Labs',
   origin: 'https://pafundilabs.com',
   email: 'antonio@pafundilabs.com',
-  linkedin: 'https://www.linkedin.com/in/antonio-pafundi-143732100/',
+  founderLinkedIn: 'https://www.linkedin.com/in/antonio-pafundi-143732100/',
   fee: 'US$2,500',
   duration: '3 business days',
-  bookingUrl: 'https://cal.com/antonio-pafundi/pafundi-labs',
+  introductoryBookingUrl: 'https://cal.com/antonio-pafundi/pafundi-labs-introductory-call',
+  founderBookingUrl: 'https://cal.com/antonio-pafundi/pafundi-labs',
   bookingServiceParam: 'Which-service-are-you-interested-in',
   navigation: [
     { href: '/services/', label: 'Services' },
-    { href: '/financial-services/', label: 'Financial services' },
-    { href: '/review/', label: 'For founders' },
+    { href: '/reviews/', label: 'Reviews' },
     { href: '/about/', label: 'About' },
     { href: '/contact/', label: 'Contact' },
+  ],
+  audiences: [
+    { href: '/financial-services/', label: 'Financial services' },
+    { href: '/review/', label: 'For founders' },
   ],
 };
 
 export const services = [
   {
     id: 'advisory', number: '01', title: 'Technology & AI advisory',
-    short: 'Make the next technology decision with a clearer view of the options.',
-    description: 'An independent assessment before committing budget, choosing a vendor or starting a build. Understand the trade-offs, the constraints and what is worth doing first.',
-    examples: ['Technology roadmaps and architecture reviews', 'Build-versus-buy and vendor assessments', 'AI opportunities, feasibility and adoption'],
+    short: 'Make well-informed decisions about architecture, investment and AI adoption.',
+    description: 'Get an independent view before committing budget, choosing a vendor or setting a technology strategy. Understand the options, what they cost and where to invest first.',
+    examples: ['Technology strategy, architecture and investment roadmaps', 'Technical due diligence for transactions and investments', 'Build-versus-buy decisions and vendor selection', 'AI and automation strategy, feasibility and adoption'],
     outcome: 'A decision you can explain. A plan you can act on.',
   },
   {
-    id: 'engineering', number: '02', title: 'Engineering & modernisation',
-    short: 'Improve the systems the business depends on, with a practical path forward.',
-    description: 'Hands-on engineering and technical leadership for existing platforms or a new capability. Start with a bounded problem and improve it without assuming everything needs replacing.',
-    examples: ['Python platforms and real-time systems', 'Data flows, APIs and system integrations', 'Testing, observability and delivery workflows'],
-    outcome: 'Working software, with the decisions and handover to support it.',
+    id: 'engineering', number: '02', title: 'Platform & technology transformation',
+    short: 'Lead changes to the platforms and workflows the business depends on.',
+    description: 'Plan and lead the evolution of an existing platform or the move to a new one. Set the target architecture, sequence delivery and manage the operational risks of the transition.',
+    examples: ['Trading, research and real-time platform modernisation', 'Data platform migrations and systems integration', 'Automation of business-critical workflows as part of a wider transformation'],
+    outcome: 'A platform fit for the next stage, with a practical transition and handover.',
   },
   {
-    id: 'automation', number: '03', title: 'Automation & intelligent workflows',
-    short: 'Reduce manual work and put useful tools into the hands of your team.',
-    description: 'Connect fragmented processes, automate repeatable work and test where AI earns its place. Keep human judgement, data quality and operational controls in the design.',
-    examples: ['Reporting and reconciliation workflows', 'Internal tools and focused AI prototypes', 'Document and data-processing automation'],
-    outcome: 'Less friction in the work. Clear ownership of the result.',
+    id: 'leadership', number: '03', title: 'Engineering leadership',
+    short: 'Bring senior engineering leadership to a programme or a period of change.',
+    description: 'Work directly with Antonio to make architecture and delivery decisions, guide engineering teams and take responsibility for agreed outcomes.',
+    examples: ['Fractional or interim technology leadership', 'Engineering leadership for a platform programme or transition', 'Delivery oversight, technical standards and handover to internal teams'],
+    outcome: 'Clear technical direction and accountability for delivery.',
   },
 ];
 
@@ -45,6 +49,8 @@ export const reviews = [
     id: 'technology-ai', number: '01', audience: 'For management teams',
     title: 'Technology & AI Review',
     description: 'For financial firms deciding what to automate, buy, build or leave alone.',
+    scope: 'An initial assessment of one agreed business area or technology decision. Recommendations and the 90-day roadmap focus on that scope.',
+    inputs: 'A short brief on your priorities, the relevant systems or workflows, and the constraints or decisions to consider.',
     outcomes: ['A prioritised 90-day technology roadmap', 'Your first three recommended investments', 'Build, buy and practical AI recommendations'],
     pdf: '/reviews/technology-ai-review.pdf',
   },
@@ -52,6 +58,8 @@ export const reviews = [
     id: 'trading-platform', number: '02', audience: 'For engineering teams',
     title: 'Real-Time Trading & Python Platform Review',
     description: 'For fintech, trading and quant teams assessing a Python-heavy real-time platform.',
+    scope: 'A read-only assessment of an agreed platform area or signal path. Architecture, latency and reliability findings are based on the evidence available for that scope.',
+    inputs: 'A system overview, the performance or reliability questions to address, and any relevant diagrams or existing measurements. Production access is unnecessary.',
     outcomes: ['A five-page report with prioritised findings', 'Architecture, latency and failure-mode analysis', 'Engineering quality and developer workflow recommendations'],
     pdf: '/reviews/trading-platform-review.pdf',
   },
@@ -94,7 +102,7 @@ export const founderOffers = [
   {
     id: 'investment-readiness',
     number: '03',
-    title: 'Investment Readiness Assessment',
+    title: 'Technical Readiness for Fundraising',
     calService: 'Investment Readiness Assessment',
     question: 'Is my product and technology strategy ready for investor scrutiny?',
     description: 'For startups approaching a funding round who want an independent view of technical credibility, risks and the engineering roadmap.',
@@ -126,9 +134,11 @@ export const founderOffers = [
   },
 ];
 
-/** Cal.com booking URL, optionally prefilling the service select. */
-export function bookingLink(service = 'Not sure yet') {
-  const url = new URL(site.bookingUrl);
+export const barclaysExperience = { title: 'VP at Barclays', detail: 'Led Python engineering across Rates' };
+
+/** Founder Cal.com event with its service selection prefilled. */
+export function founderBookingLink(service = 'Not sure yet') {
+  const url = new URL(site.founderBookingUrl);
   url.searchParams.set(site.bookingServiceParam, service);
   return url.toString();
 }
@@ -157,7 +167,7 @@ export const founderProcess = [
 ];
 
 export const founderCredibility = [
-  { title: 'Barclays Rates', detail: 'VP Engineering' },
+  barclaysExperience,
   { title: 'Man Group', detail: 'Trading technology experience' },
   { title: 'Production Systems', detail: 'Architecture, engineering leadership and technology modernisation' },
 ];
@@ -169,21 +179,20 @@ export const sectors = [
 ];
 
 export const exampleEngagement = {
-  title: 'From manual exports to repeatable reporting.',
-  introduction: 'An illustrative engagement showing how advisory and engineering can work together. The actual scope, timing and fee would be agreed for the project.',
+  title: 'Modernising a live trading platform',
+  introduction: 'How Pafundi Labs could help a trading firm make a major architecture decision and lead the transition.',
   stages: [
     {
       title: 'The situation',
-      text: 'An operations team downloads CSV files from several systems, matches records in Excel and rebuilds the same report each week. Missing fields and mismatched totals take time to investigate.',
+      text: 'A trading firm wants to add strategies, but its research, market data and execution systems are tightly coupled. Leadership needs to decide what to keep, what to replace and how to modernise while trading continues.',
     },
     {
       title: 'The approach',
-      text: 'Map the inputs and matching rules, identify where exceptions arise, and assess whether existing tools can handle the workflow. Prototype one report before expanding the work.',
+      text: 'Assess the current architecture and compare modernising in place, replacing components in stages and moving to a new platform. Work with trading, risk and engineering to agree the target architecture, investment and migration sequence.',
     },
     {
-      title: 'The deliverable',
-      text: 'A reporting prototype with input validation, a list of unmatched records for human review, and a short runbook explaining how to run it and investigate exceptions.',
+      title: 'The outcome',
+      text: 'An architecture recommendation and a migration plan leadership can fund. If delivery is part of the engagement, Pafundi Labs can lead the transition alongside the internal team, with parallel validation, cutover criteria and a clear handover.',
     },
   ],
-  next: 'Any production rollout would have its own agreed scope, including access controls, monitoring, ownership and handover.',
 };

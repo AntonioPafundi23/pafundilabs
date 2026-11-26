@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 export const publicRoot = resolve(projectRoot, 'public');
-const pageNames = ['home', 'services', 'financial-services', 'review', 'about', 'contact', 'not-found'];
+const pageNames = ['home', 'services', 'reviews', 'financial-services', 'review', 'about', 'contact', 'not-found'];
 const styleNames = ['tokens', 'base', 'components', 'pages', 'responsive'];
 
 export async function build() {
@@ -25,6 +25,6 @@ export async function build() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await build();
-  process.stdout.write('Built 6 pages, 404, shared styles and sitemap.\n');
+  const pages = await build();
+  process.stdout.write(`Built ${pages.length - 1} pages, 404, shared styles and sitemap.\n`);
 }

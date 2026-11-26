@@ -36,7 +36,7 @@ export function layout({ path, title, description, body, noindex = false }) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap"><a class="wordmark" href="/" aria-label="Pafundi Labs home"${path === '/' ? ' aria-current="page"' : ''}>${wordmark()}</a><nav aria-label="Main navigation">${site.navigation.map((item) => `<a href="${item.href}"${path === item.href ? ' aria-current="page"' : ''}>${item.label}</a>`).join('')}</nav></header>
   <main id="main">${body}</main>
-  <footer class="site-footer wrap"><div><a class="wordmark footer-wordmark" href="/" aria-label="Pafundi Labs home">${wordmark()}</a><p>Independent thinking.<br>Founder-led delivery.</p></div><div class="footer-links"><a href="mailto:${site.email}">${site.email}</a><a href="${site.linkedin}" target="_blank" rel="noopener noreferrer">Antonio on LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div><p class="copyright">© ${new Date().getUTCFullYear()} ${site.name}</p></footer>
+  <footer class="site-footer wrap"><div><a class="wordmark footer-wordmark" href="/" aria-label="Pafundi Labs home">${wordmark()}</a><p>Independent thinking.<br>Founder-led delivery.</p></div><div class="footer-links">${site.audiences.map((item) => `<a href="${item.href}"${path === item.href ? ' aria-current="page"' : ''}>${item.label}</a>`).join('')}<a href="mailto:${site.email}">${site.email}</a><a href="${site.founderLinkedIn}" target="_blank" rel="noopener noreferrer">Antonio Pafundi on LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div><p class="copyright">© ${new Date().getUTCFullYear()} ${site.name}</p></footer>
 </body>
 </html>\n`;
 }
